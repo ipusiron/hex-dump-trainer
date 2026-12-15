@@ -659,12 +659,19 @@
     setText('custom-privacy', t.privacy);
     element('custom-format').value = customState.mode;
     element('custom-input').value = customState.text;
+    renderCustomReport();
+  }
+
+  function renderCustomReport() {
+    const t = customCopy[state.locale];
     const error = element('custom-error');
     error.hidden = !customState.error;
     error.textContent = customState.error ? t.errors[customState.error] || t.errors.generic : '';
     const results = element('custom-results');
     results.hidden = !customState.report;
     if (!customState.report) {
+      setText('custom-summary', '');
+      setText('custom-selection', '');
       element('custom-dump').replaceChildren();
       element('custom-fields').replaceChildren();
       element('custom-warnings').replaceChildren();
@@ -842,6 +849,7 @@
     }
     renderLessons();
     renderOutcome();
+    element('solution-title').focus();
   }
 
   element('language-button').addEventListener('click', () => {
@@ -875,8 +883,7 @@
     customState.report = null;
     customState.error = '';
     customState.selected = null;
-    element('custom-error').hidden = true;
-    element('custom-results').hidden = true;
+    renderCustomReport();
   });
   element('custom-form').addEventListener('submit', event => {
     event.preventDefault();
