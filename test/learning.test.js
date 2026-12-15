@@ -136,3 +136,10 @@ test('learning field ranges cover the sample headers and align with eight-byte d
     )).map(row => row.offset), expectedRows[header]);
   }
 });
+
+test('解答を表示したときに見出しへ移り、自由入力の再編集時は前の内容を消す', () => {
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(html, /id="solution-title" tabindex="-1"/);
+  assert.match(app, /renderOutcome\(\);\s*element\('solution-title'\)\.focus\(\)/);
+  assert.match(app, /if \(!customState\.report\) \{\s*setText\('custom-summary', ''\);\s*setText\('custom-selection', ''\);/);
+});
